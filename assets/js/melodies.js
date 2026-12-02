@@ -478,6 +478,8 @@
   }
 
   grid.addEventListener("click", (e) => {
+    const openBtn = e.target.closest("[data-open-melody]");
+    if (openBtn) { openMelody(openBtn.getAttribute("data-open-melody")); return; }
     if (e.target.closest("button,a")) return;
     const el = e.target.closest("[data-melody]");
     if (el) openMelody(el.getAttribute("data-melody"));
@@ -496,6 +498,8 @@
 
   if (worksGrid) {
     worksGrid.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open-work]");
+      if (openBtn) { openWork(openBtn.getAttribute("data-open-work")); return; }
       if (e.target.closest("button,a")) return;
       const el = e.target.closest("[data-work]");
       if (el) openWork(el.getAttribute("data-work"));

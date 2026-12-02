@@ -357,7 +357,7 @@
       if (state.status === "error") {
         statusEl.textContent = "评分服务未连接";
         noteEl.classList.add("warn");
-        noteEl.textContent = "当前域名尚未在 Appwrite 控制台注册，或网络无法访问后端。在项目 Settings → Platforms 添加本站域名后即可评分评论。";
+        noteEl.textContent = "当前域名尚未在 Appwrite 控制台注册，或后端项目暂停/网络不可达。请在项目 Settings → Platforms 添加本站域名，并确认项目未因不活跃被暂停。";
       } else {
         statusEl.textContent = "云端共享";
       }
@@ -383,7 +383,7 @@
       } catch (e) {
         statusEl.textContent = "评分服务未连接";
         noteEl.classList.add("warn");
-        noteEl.textContent = "无法创建匿名会话，请确认域名已在 Appwrite 平台注册。评论与评分暂不可用。";
+        noteEl.textContent = "无法创建匿名会话：请确认域名已在 Appwrite 平台注册，且后端项目未被暂停。评论与评分暂不可用。";
         bindVote();
       }
     } catch (e) {
