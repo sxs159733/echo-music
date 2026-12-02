@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>音乐风格馆 · 回声 Echo</title>
+  <meta name="description" content="16 种音乐风格：流行、摇滚、朋克、金属、蓝调、爵士、放克、嘻哈、电子、迪斯科、雷鬼、乡村、民谣、灵魂、拉丁与国风。每种风格都有可试听的原创风格乐句与代表作品。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/styles-page.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="回声首页">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg>
+        </span>
+        <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="instruments.html">乐器图鉴</a>
+        <a class="nav-link" href="theory.html">乐理课堂</a>
+        <a class="nav-link active" href="styles.html">风格馆</a>
+        <a class="nav-link" href="melodies.html">旋律收藏</a>
+        <a class="nav-link" href="studio.html">创作工坊</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-small" href="studio.html">开始创作 →</a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="bg-word" aria-hidden="true">STYLES</span>
+        <span class="kicker">Style Atlas · 16 种风格</span>
+        <h1>音乐风格馆</h1>
+        <p>流行、朋克、蓝调、嘻哈、电子、国风……风格不是标签，而是一套关于节奏、音色与和声的选择。每种风格配一段原创的「风格乐句」和鼓组，先听出它的骨架，再决定从哪里开始模仿。</p>
+        <div class="hero-actions">
+          <span class="pill">每张卡都能试听</span>
+          <span class="pill">风格乐句可送进工坊</span>
+          <button class="btn btn-ghost btn-small" type="button" id="randomStyle">随机听一种</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filters" id="styleFilters" role="tablist" aria-label="按风格家族筛选"></div>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <span class="result-count" id="styleCount"></span>
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <input type="search" id="styleSearch" placeholder="搜索风格、乐器、代表作品…" aria-label="搜索音乐风格">
+            </label>
+          </div>
+        </div>
+        <div class="grid g3" id="styleGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="text">
+            <span class="kicker">How to Listen</span>
+            <h2 class="section-title">听一种风格，<em>先听这三件事</em></h2>
+            <p class="section-desc">不用先背术语。把注意力依次放在节奏、音色和和声上，大多数风格都能在三分钟内找到一个可以抓住的把手。</p>
+          </div>
+          <a class="link-more" href="theory.html#rhythm">去节奏实验室 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid g3">
+          <article class="card style-guide reveal">
+            <span class="num">01 / RHYTHM</span>
+            <h3>先找重音落在哪</h3>
+            <p>数「1、2、3、4」。军鼓落在 2、4 是流行与摇滚；底鼓每拍都踩是迪斯科与电子；重音故意挪到反拍，就是雷鬼与放克的味道。</p>
+            <div class="guide-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="card style-guide reveal d1">
+            <span class="num">02 / TIMBRE</span>
+            <h3>音色就是身份证</h3>
+            <p>失真电吉他几乎等于摇滚与金属；黑胶噪声与采样切片指向嘻哈；古筝、竹笛与五声音阶一响，国风的画面就出来了。</p>
+            <div class="guide-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="card style-guide reveal d2">
+            <span class="num">03 / HARMONY</span>
+            <h3>和声决定颜色</h3>
+            <p>三和弦干净直接，七和弦松弛暧昧；12 小节蓝调给你循环的期待，五声音阶则天然带着东方的留白。</p>
+            <div class="guide-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+        </div>
+        <p class="style-disclaimer">说明：页面中的「风格乐句」均为本站为演示节奏与和声特征而写的原创短句，并非对任何具体歌曲的复制；代表作品只列出曲名与作者，作为延伸聆听线索。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg>
+            </span>
+            <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+          </a>
+          <p>一座可以亲手弹响的音乐小馆。听见乐器，理解乐理，留下自己的旋律。</p>
+        </div>
+        <div class="footer-col"><h4>探索</h4><a href="instruments.html">乐器图鉴</a><a href="theory.html">乐理课堂</a><a href="styles.html">音乐风格馆</a><a href="melodies.html">旋律收藏</a></div>
+        <div class="footer-col"><h4>创作</h4><a href="studio.html">创作工坊</a><a href="melodies.html#works">作品墙</a><a href="studio.html#publish">发布说明</a></div>
+        <div class="footer-col"><h4>说明</h4><span class="footer-note">风格乐句为本站原创演示短句。</span><span class="footer-note">鼓组与音色由 Web Audio 实时合成。</span><span class="footer-note">代表作品仅列曲名与作者，供延伸聆听。</span></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> 回声 Echo · 为每一次聆听留一盏灯</span>
+        <span>Web Audio · 实时合成 · 无需下载</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/styles.js" defer></script>
+</body>
+</html>
