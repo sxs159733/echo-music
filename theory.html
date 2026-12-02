@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>乐理课堂 · 回声 Echo</title>
+  <meta name="description" content="从音高、记谱、音程到和弦、五度圈与节奏，配 7 台可听可玩的互动实验室，以及音乐史时间线与 45 条术语词典。">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="回声首页">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg></span>
+        <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="instruments.html">乐器图鉴</a>
+        <a class="nav-link active" href="theory.html">乐理课堂</a>
+        <a class="nav-link" href="melodies.html">旋律收藏</a>
+        <a class="nav-link" href="studio.html">创作工坊</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-small" href="studio.html">开始创作 →</a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="bg-word" aria-hidden="true">THEORY</span>
+        <span class="kicker">Theory Classroom · 7 个实验室</span>
+        <h1>乐理课堂</h1>
+        <p>乐理不是用来考试的公式，而是用来解释“为什么这里好听”的语言。下面每个概念都配了一台小机器：改一个参数，按一下播放，让耳朵先做判断。</p>
+        <div class="hero-actions">
+          <a class="chip" href="#sound">声音</a>
+          <a class="chip" href="#notation">记谱</a>
+          <a class="chip" href="#intervals">音程</a>
+          <a class="chip" href="#chords">和弦</a>
+          <a class="chip" href="#circle">五度圈</a>
+          <a class="chip" href="#rhythm">节奏</a>
+          <a class="chip" href="#history">音乐史</a>
+          <a class="chip" href="#glossary">词典</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- 01 声音 -->
+      <section class="theory-section" id="sound">
+        <aside class="theory-side">
+          <span class="num">01 / SOUND</span>
+          <h2>声音的四个坐标</h2>
+          <p>音高、时值、力度、音色。所有乐理，最终都在描述这四个东西如何被组织。</p>
+        </aside>
+        <div class="theory-body">
+          <p>声音来自振动。振动越快，<strong>音高</strong>越高：国际标准把 A4 定为 440 Hz，频率翻倍就是高一个八度。人耳大约能听到 20 Hz 到 20 kHz，但音乐最常使用的区域要窄得多。</p>
+          <p>同一个音高，用钢琴、长笛和小提琴演奏，听起来完全不同，这是<strong>音色</strong>。音色由泛音的比例和声音的包络（起音、衰减、保持、释放）决定。换句话说，乐器不是“发出一个音”，而是“发出一个音加上它所有的影子”。</p>
+          <div class="lab" id="scaleLab">
+            <div class="lab-head">
+              <div>
+                <h3>音阶实验室</h3>
+                <p>选一个主音和调式，听听七个音如何搭出一级一级的“楼梯”。五声音阶没有半音，所以听起来天然顺耳。</p>
+              </div>
+              <div class="lab-controls">
+                <label>主音 <select id="scaleRoot" aria-label="主音"></select></label>
+                <label>调式 <select id="scaleMode" aria-label="调式"></select></label>
+                <label>音色 <select id="scaleSound" aria-label="音色">
+                  <option value="piano">钢琴</option>
+                  <option value="musicbox">八音盒</option>
+                  <option value="strings">弦乐</option>
+                  <option value="flute">长笛</option>
+                </select></label>
+                <button class="btn btn-primary btn-small" type="button" id="scalePlay">播放音阶</button>
+              </div>
+            </div>
+            <div class="chroma" id="scaleKeys" aria-label="一个八度的十二个半音"></div>
+            <div class="lab-output">
+              <div class="note-chips" id="scaleNotes"></div>
+              <span class="hint" id="scaleHint"></span>
+            </div>
+            <div class="hint">提示：橙色键是当前调式使用的音。点击任意键可以单独试听。</div>
+          </div>
+          <div class="example-grid">
+            <div class="example"><b>音高</b><span>由频率决定，八度是 2:1。</span></div>
+            <div class="example"><b>音色</b><span>由泛音与包络决定。</span></div>
+            <div class="example"><b>力度</b><span>振幅与触键速度，决定情绪强弱。</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 记谱 -->
+      <section class="theory-section" id="notation">
+        <aside class="theory-side">
+          <span class="num">02 / NOTATION</span>
+          <h2>把声音写下来</h2>
+          <p>五线谱不是音乐本身，而是一张地图。先认清线和间，再认时值，最后才是调号与拍号。</p>
+        </aside>
+        <div class="theory-body">
+          <p>高音谱号的五条线，从下往上依次是 E–G–B–D–F；四个间是 F–A–C–E。<strong>调号</strong>写在谱号右边，告诉你哪些音要升或降；<strong>拍号</strong>写在调号右边，告诉你每小节几拍、以什么音符为一拍。</p>
+          <div class="staff-figure" aria-label="高音谱表示例">
+            <svg viewBox="0 0 720 210" role="img" aria-label="高音谱号、4/4 拍与五个音符">
+              <g stroke="rgba(233,220,190,.35)" stroke-width="1">
+                <line x1="60" y1="60" x2="680" y2="60"/>
+                <line x1="60" y1="78" x2="680" y2="78"/>
+                <line x1="60" y1="96" x2="680" y2="96"/>
+                <line x1="60" y1="114" x2="680" y2="114"/>
+                <line x1="60" y1="132" x2="680" y2="132"/>
+              </g>
+              <text x="66" y="136" font-size="96" fill="#d9b26f" font-family="Georgia, serif">𝄞</text>
+              <text x="142" y="86" font-size="22" fill="#f2ead9" font-family="Georgia, serif">4</text>
+              <text x="142" y="122" font-size="22" fill="#f2ead9" font-family="Georgia, serif">4</text>
+              <!-- C4 下加一线 -->
+              <line x1="212" y1="150" x2="244" y2="150" stroke="rgba(233,220,190,.5)" stroke-width="1"/>
+              <ellipse cx="228" cy="150" rx="10" ry="7" fill="#d9b26f" transform="rotate(-18 228 150)"/>
+              <line x1="237" y1="148" x2="237" y2="118" stroke="#d9b26f" stroke-width="1.6"/>
+              <!-- E4 -->
+              <ellipse cx="300" cy="132" rx="10" ry="7" fill="#d9b26f" transform="rotate(-18 300 132)"/>
+              <line x1="309" y1="130" x2="309" y2="100" stroke="#d9b26f" stroke-width="1.6"/>
+              <text x="288" y="176" font-size="11" fill="rgba(167,171,189,.9)" font-family="monospace">C4</text>
+              <!-- G4 -->
+              <ellipse cx="378" cy="114" rx="10" ry="7" fill="#d9b26f" transform="rotate(-18 378 114)"/>
+              <line x1="387" y1="112" x2="387" y2="82" stroke="#d9b26f" stroke-width="1.6"/>
+              <text x="366" y="178" font-size="11" fill="rgba(167,171,189,.9)" font-family="monospace">G4</text>
+              <!-- B4 附点四分 -->
+              <ellipse cx="456" cy="96" rx="10" ry="7" fill="#d9b26f" transform="rotate(-18 456 96)"/>
+              <line x1="465" y1="94" x2="465" y2="64" stroke="#d9b26f" stroke-width="1.6"/>
+              <circle cx="474" cy="100" r="2.4" fill="#d9b26f"/>
+              <text x="442" y="178" font-size="11" fill="rgba(167,171,189,.9)" font-family="monospace">B4</text>
+              <!-- C5 / D5 -->
+              <ellipse cx="534" cy="87" rx="10" ry="7" fill="#d9b26f" transform="rotate(-18 534 87)"/>
+              <line x1="543" y1="85" x2="543" y2="55" stroke="#d9b26f" stroke-width="1.6"/>
+              <ellipse cx="590" cy="78" rx="10" ry="7" fill="#d9b26f" transform="rotate(-18 590 78)"/>
+              <line x1="599" y1="76" x2="599" y2="46" stroke="#d9b26f" stroke-width="1.6"/>
+              <path d="M543 55 L599 46" stroke="#d9b26f" stroke-width="3"/>
+              <text x="520" y="178" font-size="11" fill="rgba(167,171,189,.9)" font-family="monospace">C5</text>
+              <text x="576" y="178" font-size="11" fill="rgba(167,171,189,.9)" font-family="monospace">D5</text>
+            </svg>
+          </div>
+          <p>音符的<strong>时值</strong>是相对的：全音符最长，之后二分、四分、八分、十六分依次减半。真正决定速度的是 <strong>BPM</strong>（每分钟拍数）与拍号。</p>
+          <div class="note-table">
+            <div class="note-cell"><div class="sym">1</div><b>全音符</b><span>4 拍</span></div>
+            <div class="note-cell"><div class="sym">1/2</div><b>二分音符</b><span>2 拍</span></div>
+            <div class="note-cell"><div class="sym">1/4</div><b>四分音符</b><span>1 拍</span></div>
+            <div class="note-cell"><div class="sym">1/8</div><b>八分音符</b><span>半拍</span></div>
+            <div class="note-cell"><div class="sym">1/16</div><b>十六分音符</b><span>四分之一拍</span></div>
+          </div>
+          <div class="lab" style="margin-top:24px">
+            <div class="lab-head">
+              <div><h3>节拍器</h3><p>4/4 拍是“强—弱—次强—弱”。先把拍子站稳，再谈表情。</p></div>
+              <div class="lab-controls">
+                <label>BPM <input type="range" id="metroBpm" min="40" max="200" value="84" step="1"></label>
+                <span class="pill gold" id="metroBpmLabel">84</span>
+                <label>拍号 <select id="metroBeats"><option value="4">4/4</option><option value="3">3/4</option><option value="6">6/8</option><option value="2">2/4</option></select></label>
+                <button class="btn btn-primary btn-small" type="button" id="metroToggle">开始</button>
+              </div>
+            </div>
+            <div class="metro">
+              <div class="metro-dot" id="metroDot">—</div>
+              <div style="font-size:12px;color:var(--muted)">第一拍为重音；数字显示当前拍。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 音程 -->
+      <section class="theory-section" id="intervals">
+        <aside class="theory-side">
+          <span class="num">03 / INTERVALS</span>
+          <h2>两个音之间的距离</h2>
+          <p>音程 = 度数 + 性质。半音数决定性质，性质决定情绪。</p>
+        </aside>
+        <div class="theory-body">
+          <p><strong>度数</strong>数的是“跨过几个音级”，<strong>性质</strong>（大、小、纯、增、减）看的是半音数。比如 C 到 E 跨三个音级，是 4 个半音，所以是“大三度”；C 到 Eb 跨三个音级，但只有 3 个半音，所以是“小三度”。</p>
+          <p>协和音程（纯五度、大三度、小三度）听起来稳定；不协和音程（小二度、三全音、大七度）带有紧张感，需要“解决”。旋律写作的张力，很大程度来自协和与不协和的交替。</p>
+          <div class="lab" id="intervalLab">
+            <div class="lab-head">
+              <div><h3>音程实验室</h3><p>选一个起点和音程，先旋律播放（先后响），再试试和声播放（同时响）。</p></div>
+              <div class="lab-controls">
+                <label>起点 <select id="ivRoot" aria-label="起点音"></select></label>
+                <label style="cursor:pointer"><input type="checkbox" id="ivHarmonic"> 同时响</label>
+                <button class="btn btn-primary btn-small" type="button" id="ivPlay">播放</button>
+              </div>
+            </div>
+            <div class="iv-grid" id="ivGrid"></div>
+            <div class="lab-output">
+              <div class="note-chips" id="ivNotes"></div>
+              <span class="hint" id="ivHint">选择上方任意音程试听</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 和弦 -->
+      <section class="theory-section" id="chords">
+        <aside class="theory-side">
+          <span class="num">04 / HARMONY</span>
+          <h2>让音同时发生</h2>
+          <p>三和弦是流行音乐的积木；和声进行是这些积木的走位。</p>
+        </aside>
+        <div class="theory-body">
+          <p>三和弦由根音、三度、五度叠成。大三和弦（1–3–5）明亮，小三和弦（1–b3–5）柔和，减三和弦（1–b3–b5）紧张。再加上七度，就有了大七、小七、属七等更复杂的颜色。</p>
+          <p>大调音阶上自然产生的七个三和弦是 I、ii、iii、IV、V、vi、vii°。它们分别承担主（T）、下属（S）、属（D）功能；最常见的终止是 V–I，最常见的流行循环是 I–V–vi–IV。</p>
+          <div class="lab" id="chordLab">
+            <div class="lab-head">
+              <div><h3>和弦实验室</h3><p>换根音、换和弦类型、换转位，听听低音位置如何改变颜色。</p></div>
+              <div class="lab-controls">
+                <label>根音 <select id="chordRoot" aria-label="根音"></select></label>
+                <label>类型 <select id="chordType" aria-label="和弦类型"></select></label>
+                <label>转位 <select id="chordInv" aria-label="转位"><option value="0">原位</option><option value="1">第一转位</option><option value="2">第二转位</option></select></label>
+                <label style="cursor:pointer"><input type="checkbox" id="chordArp"> 琶音</label>
+                <button class="btn btn-primary btn-small" type="button" id="chordPlay">播放</button>
+              </div>
+            </div>
+            <div class="lab-output">
+              <div class="note-chips" id="chordNotes"></div>
+              <span class="hint" id="chordHint">点击播放，比较原位与转位</span>
+            </div>
+            <div class="chroma" id="chordKeys" style="margin-top:16px"></div>
+          </div>
+
+          <div class="lab" id="progressionLab">
+            <div class="lab-head">
+              <div><h3>和声进行播放器</h3><p>六个经典进行，循环两遍。注意最后一个和弦如何“回家”。</p></div>
+              <div class="lab-controls">
+                <label>调 <select id="progKey" aria-label="调"></select></label>
+                <label>进行 <select id="progPreset" aria-label="和声进行"></select></label>
+                <label style="cursor:pointer"><input type="checkbox" id="progLoop"> 循环</label>
+                <button class="btn btn-primary btn-small" type="button" id="progPlay">播放</button>
+              </div>
+            </div>
+            <div class="lab-output" style="margin-top:12px">
+              <div class="note-chips" id="progChords"></div>
+              <span class="hint" id="progHint">I–V–vi–IV</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 五度圈 -->
+      <section class="theory-section" id="circle">
+        <aside class="theory-side">
+          <span class="num">05 / CIRCLE OF FIFTHS</span>
+          <h2>五度圈</h2>
+          <p>十二个调按纯五度排成一圈。顺时针加升号，逆时针加降号，相邻的调只差一个音。</p>
+        </aside>
+        <div class="theory-body">
+          <p>五度圈是调性关系的“地铁图”。从 C 出发，顺时针每次上行纯五度：C → G → D → A → E → B → F# → C#（等音 Db）→ Ab → Eb → Bb → F → 回到 C。每走一步，调号就多一个升号（或换成降号体系）。</p>
+          <p>相邻的调叫<strong>近关系调</strong>，共享六个音，转调最自然。每个大调都有一个<strong>关系小调</strong>，两者共享同一组音，只是主音不同。点击圆圈上的任意调，查看它的关系小调、调号与常用和弦。</p>
+          <div class="lab">
+            <div class="circle-lab">
+              <div class="circle-wrap" id="circleWrap">
+                <div class="circle-ring"></div>
+                <div class="circle-inner"><div><b id="circleKeyName">C</b><span id="circleKeySub">C MAJOR</span></div></div>
+              </div>
+              <div class="circle-info" id="circleInfo">
+                <h4>C 大调</h4>
+                <div class="row"><span>调号</span><b>0 个升降号</b></div>
+                <div class="row"><span>关系小调</span><b>A 小调</b></div>
+                <div class="row"><span>主和弦</span><b>C</b></div>
+                <div class="row"><span>常用进行</span><b>C – F – G – C</b></div>
+                <div class="hero-actions" style="margin-top:18px">
+                  <button class="btn btn-primary btn-small" type="button" id="circlePlay">听 I–IV–V–I</button>
+                  <button class="btn btn-ghost btn-small" type="button" id="circleScale">听这个调的音阶</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 节奏 -->
+      <section class="theory-section" id="rhythm">
+        <aside class="theory-side">
+          <span class="num">06 / RHYTHM</span>
+          <h2>节奏是骨架</h2>
+          <p>旋律决定说什么，节奏决定怎么说。先有 groove，再有句子。</p>
+        </aside>
+        <div class="theory-body">
+          <p><strong>拍号</strong>告诉你每小节有几拍：4/4 是四拍，3/4 是三拍（圆舞曲），6/8 是两个三拍子的大拍。重音落在哪一拍，决定了音乐的重心。</p>
+          <p><strong>切分</strong>是把重音从强拍挪到弱拍，制造“被推了一下”的感觉；<strong>摇摆（swing）</strong>则把均分的八分音符拉成“长—短”。下面的鼓机用十六分音符为一格，你可以自己点出图案。</p>
+          <div class="lab" id="rhythmLab">
+            <div class="lab-head">
+              <div><h3>鼓机与节奏实验室</h3><p>点击格子开关音符。底鼓给心跳，军鼓给反拍，踩镲给秒针。</p></div>
+              <div class="lab-controls">
+                <label>BPM <input type="range" id="rhythmBpm" min="70" max="140" value="96"></label>
+                <span class="pill gold" id="rhythmBpmLabel">96</span>
+                <button class="btn btn-ghost btn-small" type="button" data-groove="basic">基础</button>
+                <button class="btn btn-ghost btn-small" type="button" data-groove="rock">摇滚</button>
+                <button class="btn btn-ghost btn-small" type="button" data-groove="funk">放克</button>
+                <button class="btn btn-primary btn-small" type="button" id="rhythmPlay">播放循环</button>
+              </div>
+            </div>
+            <div class="rhythm" id="rhythmGrid"></div>
+            <div class="rhythm-foot"><span class="hint">十六分音符网格 · 每格 1/16 拍</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 曲式 -->
+      <section class="theory-section" id="form">
+        <aside class="theory-side">
+          <span class="num">07 / FORM</span>
+          <h2>从动机到结构</h2>
+          <p>动机是种子，乐句是句子，曲式是文章的体裁。</p>
+        </aside>
+        <div class="theory-body">
+          <p>一段旋律往往从一个很小的<strong>动机</strong>开始：两三个音、一个节奏型。动机被重复、模进、倒影、扩展，就长成<strong>乐句</strong>；几个乐句组成<strong>乐段</strong>；乐段再按不同方式排列，形成<strong>曲式</strong>。</p>
+          <div class="grid g3" style="margin-top:22px">
+            <div class="card"><span class="card-tag">Form</span><h3 style="margin-top:8px">二部曲式</h3><p>A–B，两个对比段落。民谣与歌曲主歌/副歌的雏形。</p></div>
+            <div class="card"><span class="card-tag">Form</span><h3 style="margin-top:8px">三部曲式</h3><p>A–B–A，出去再回来。古典小步舞曲、肖邦夜曲常见。</p></div>
+            <div class="card"><span class="card-tag">Form</span><h3 style="margin-top:8px">回旋曲式</h3><p>ABACA，主题不断回来，插部不断换新。莫扎特《土耳其进行曲》就是。</p></div>
+            <div class="card"><span class="card-tag">Form</span><h3 style="margin-top:8px">奏鸣曲式</h3><p>呈示部—展开部—再现部，靠调性对比与解决制造戏剧性。</p></div>
+            <div class="card"><span class="card-tag">Form</span><h3 style="margin-top:8px">赋格</h3><p>一个主题在多个声部依次进入、交织发展，是复调的最高形式之一。</p></div>
+            <div class="card"><span class="card-tag">Form</span><h3 style="margin-top:8px">卡农</h3><p>同一段旋律按固定时间差被其他声部模仿，帕赫贝尔的《D 大调卡农》最著名。</p></div>
+          </div>
+          <div class="tip-box" style="margin-top:22px">写旋律卡住时，先问三个问题：动机是什么？句子在哪里呼吸？最后一次回到主音了吗？</div>
+        </div>
+      </section>
+
+      <!-- 08 音乐史 -->
+      <section class="theory-section" id="history">
+        <aside class="theory-side">
+          <span class="num">08 / HISTORY</span>
+          <h2>音乐简史</h2>
+          <p>风格不是突然出现的，每一次“新”，都在回应上一次的“旧”。</p>
+        </aside>
+        <div class="theory-body">
+          <p>下面是一条压缩到八个节点的西方音乐史时间线，从教堂圣咏到卧室录音。每个时期后面附了可以按图索骥的代表作品；先听，再读。</p>
+          <div class="timeline" id="historyTimeline" style="margin-top:24px"></div>
+          <h3 style="font-family:var(--serif);font-size:22px;margin-top:38px">中国音乐的一条侧线</h3>
+          <div class="grid g3" id="chineseTimeline" style="margin-top:18px"></div>
+        </div>
+      </section>
+
+      <!-- 09 词典 -->
+      <section class="theory-section" id="glossary">
+        <aside class="theory-side">
+          <span class="num">09 / GLOSSARY</span>
+          <h2>术语词典</h2>
+          <p>45 个最常被问到的词。搜索或展开，随时回来查。</p>
+        </aside>
+        <div class="theory-body">
+          <div class="search-box" style="margin-bottom:6px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input type="search" id="glossSearch" placeholder="搜索术语，例如：五度圈、属七、切分…" aria-label="搜索乐理术语">
+          </div>
+          <div class="gloss" id="glossaryList"></div>
+        </div>
+      </section>
+
+      <!-- 10 贴士 -->
+      <section class="theory-section" id="tips">
+        <aside class="theory-side">
+          <span class="num">10 / PRACTICE</span>
+          <h2>练琴与写作贴士</h2>
+          <p>比“练多久”更重要的，是“怎么练”。</p>
+        </aside>
+        <div class="theory-body">
+          <p>这些建议不分乐器，也不分水平。挑一条今天就能做的，比收藏十条更有用。</p>
+          <div class="grid g2" id="tipsGrid" style="margin-top:20px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg></span>
+            <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+          </a>
+          <p>一座可以亲手弹响的音乐小馆。听见乐器，理解乐理，留下自己的旋律。</p>
+        </div>
+        <div class="footer-col"><h4>探索</h4><a href="instruments.html">乐器图鉴</a><a href="theory.html">乐理课堂</a><a href="melodies.html">旋律收藏</a></div>
+        <div class="footer-col"><h4>创作</h4><a href="studio.html">创作工坊</a><a href="melodies.html#works">作品墙</a><a href="studio.html#publish">发布说明</a></div>
+        <div class="footer-col"><h4>说明</h4><span class="footer-note">实验室音频由 Web Audio 实时合成。</span><span class="footer-note">示例音型多为五声音阶或大调，便于跟唱。</span></div>
+      </div>
+      <div class="footer-bottom"><span>© <span data-year></span> 回声 Echo</span><span>Theory Classroom · 7 labs</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/community.js" defer></script>
+  <script src="assets/js/theory.js" defer></script>
+</body>
+</html>

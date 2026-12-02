@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>创作工坊 · 回声 Echo</title>
+  <meta name="description" content="三组八度可点击钢琴、二十二种合成音色、录音量化、钢琴卷帘、本地曲库、JSON / MIDI 导出与作品发布。用浏览器写你自己的旋律。">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="回声首页">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg>
+        </span>
+        <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="instruments.html">乐器图鉴</a>
+        <a class="nav-link" href="theory.html">乐理课堂</a>
+        <a class="nav-link" href="melodies.html">旋律收藏</a>
+        <a class="nav-link active" href="studio.html">创作工坊</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-small" href="melodies.html#works">作品墙</a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero" style="padding-bottom:26px">
+      <div class="container">
+        <span class="bg-word" aria-hidden="true">STUDIO</span>
+        <span class="kicker">Creation Studio</span>
+        <h1>创作工坊</h1>
+        <p>先按下去，再想理论。这里有一架三组八度的钢琴、二十二种合成音色、可以量化的录音和一条钢琴卷帘。录下你的句子，保存到本地，或者导出 MIDI 继续编曲。</p>
+        <div class="hero-actions">
+          <span class="pill">36 个琴键</span>
+          <span class="pill">鼠标 / 触屏 / 键盘</span>
+          <span class="pill">录音 · 量化 · 导出</span>
+          <a class="btn btn-ghost btn-small" href="#publish">发布到作品墙</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-page" style="padding-top:8px">
+      <div class="container">
+        <div class="studio-topbar">
+          <div class="transport-main">
+            <button class="btn btn-primary btn-small" type="button" id="playBtn"></button>
+            <button class="btn btn-ghost btn-small rec-btn" type="button" id="recBtn"></button>
+            <button class="btn btn-ghost btn-small" type="button" id="undoBtn">撤销</button>
+            <button class="btn btn-ghost btn-small" type="button" id="clearBtn">清空</button>
+            <label>BPM <input type="range" id="bpmRange" min="50" max="180" value="92" step="1" aria-label="速度"><b id="bpmLabel" style="font-family:var(--mono);color:var(--ivory)">92</b></label>
+            <label>音色 <select id="soundSelect" aria-label="音色"></select></label>
+            <label style="cursor:pointer"><input type="checkbox" id="metroChk"> 节拍器 <span class="led" id="metroLed" aria-hidden="true"></span></label>
+            <label style="cursor:pointer"><input type="checkbox" id="loopChk"> 循环</label>
+          </div>
+          <div class="transport-meta">
+            <span>状态 <b id="recState">就绪</b></span>
+            <span>小节 <b id="barLabel">1</b></span>
+            <label style="display:flex;align-items:center;gap:8px">音量 <input type="range" id="volRange" min="0" max="100" value="85" step="1" aria-label="音量" style="width:88px"></label>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-main">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>三组八度钢琴</h3>
+                <span class="sub">MOUSE · TOUCH · KEYBOARD</span>
+              </div>
+              <div class="piano-shell">
+                <div class="piano-brand"><span>ECHO · STUDIO</span><span>C3 — B5</span></div>
+                <div class="piano" id="piano" role="group" aria-label="三组八度钢琴，C3 到 B5"></div>
+              </div>
+              <div class="kbd-hints" aria-label="电脑键盘映射">
+                <kbd>Z</kbd><kbd>S</kbd><kbd>X</kbd><kbd>D</kbd><kbd>C</kbd><kbd>V</kbd><kbd>G</kbd><kbd>B</kbd><kbd>H</kbd><kbd>N</kbd><kbd>J</kbd><kbd>M</kbd>
+                <span style="font-size:10.5px;color:var(--muted-2);align-self:center">C4 — B4</span>
+                <span style="width:10px"></span>
+                <kbd>Q</kbd><kbd>2</kbd><kbd>W</kbd><kbd>3</kbd><kbd>E</kbd><kbd>R</kbd><kbd>5</kbd><kbd>T</kbd><kbd>6</kbd><kbd>Y</kbd><kbd>7</kbd><kbd>U</kbd>
+                <span style="font-size:10.5px;color:var(--muted-2);align-self:center">C5 — B5</span>
+              </div>
+              <div class="help">按下琴键就能发声，支持多指和弦。录音时每个音的起点与长度会被记下来，停止后按量化设置对齐到拍子。最低一组 C3 — B3 只能用鼠标或触屏弹。</div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>钢琴卷帘</h3>
+                  <span class="sub">RECORDED NOTES</span>
+                </div>
+                <div class="control-row">
+                  <label>量化 <select id="quantSelect" aria-label="录音量化">
+                    <option value="0.25">1/16 拍</option>
+                    <option value="0.5" selected>1/8 拍</option>
+                    <option value="1">1/4 拍</option>
+                    <option value="0">不量化</option>
+                  </select></label>
+                  <span class="roll-stats">音符 <b id="noteCount">0</b> · 长度 <b id="lengthLabel">0 拍</b></span>
+                </div>
+              </div>
+              <div class="roll-canvas-wrap">
+                <canvas id="roll" aria-label="钢琴卷帘"></canvas>
+                <div class="roll-empty" id="rollEmpty">按下「录音」，然后弹几个音</div>
+              </div>
+              <div class="roll-stats">
+                <span>最后录入 <b id="lastNote">—</b></span>
+                <span>网格 <b>1/16 拍</b></span>
+                <span>播放头 <b id="playheadLabel">0.0</b> 拍</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-side">
+            <div class="panel">
+              <div class="panel-head"><h3>作品信息</h3><span class="sub">SAVE / LOAD</span></div>
+              <div class="field"><label for="workTitle">标题</label><input type="text" id="workTitle" placeholder="未命名作品" maxlength="40"></div>
+              <div class="field"><label for="workAuthor">署名</label><input type="text" id="workAuthor" placeholder="你的名字（可留空）" maxlength="20"></div>
+              <div class="field"><label for="workDesc">一句话简介</label><input type="text" id="workDesc" placeholder="这段旋律想说什么？" maxlength="100"></div>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-small" type="button" id="saveBtn">保存到本地</button>
+                <button class="btn btn-ghost btn-small" type="button" id="newBtn">新建</button>
+              </div>
+              <div class="help">作品保存在本机浏览器的 localStorage 里，不会自动上传。换浏览器或清理缓存前，请先导出 JSON。</div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>本地曲库</h3><span class="sub" id="workCount">0 件</span></div>
+              <div class="works" id="savedWorks"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>导入 / 导出</h3><span class="sub">JSON · MIDI</span></div>
+              <div class="btn-row">
+                <button class="btn btn-ghost btn-small" type="button" id="exportJson">导出 JSON</button>
+                <button class="btn btn-ghost btn-small" type="button" id="exportMidi">导出 MIDI</button>
+              </div>
+              <div class="btn-row" style="margin-top:8px">
+                <label class="btn btn-ghost btn-small" style="justify-content:center;cursor:pointer;flex:1">导入 JSON
+                  <input type="file" id="importFile" accept=".json,application/json" hidden>
+                </label>
+              </div>
+              <div class="field" style="margin-top:14px">
+                <label for="builtinSelect">载入内置旋律改编</label>
+                <select id="builtinSelect"></select>
+              </div>
+              <button class="btn btn-ghost btn-small" type="button" id="loadBuiltin" style="width:100%">载入到卷帘</button>
+              <div class="help">JSON 方便再次导入编辑；MIDI 是标准格式，可以直接拖进 Logic、Cubase、FL Studio 等 DAW。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="publish" style="margin-top:20px">
+          <div class="panel-head"><h3>发布到作品墙</h3><span class="sub">OPTIONAL</span></div>
+          <p style="color:var(--muted);font-size:13px;max-width:760px">生成一段可以直接粘贴进 <code>assets/user-compositions.js</code> 的代码。本站是纯静态站点，发布 = 改这个文件再推送，GitHub Pages 会自动更新。</p>
+          <div class="btn-row" style="margin-top:16px;max-width:520px">
+            <button class="btn btn-primary btn-small" type="button" id="publishBtn">生成发布代码</button>
+            <button class="btn btn-ghost btn-small" type="button" id="copyCode">复制代码</button>
+          </div>
+          <pre class="code-block" id="publishCode">还没有生成。先录一段旋律，填写标题，再点「生成发布代码」。</pre>
+          <div class="help">步骤：1. 复制上面的对象；2. 打开 <code>assets/user-compositions.js</code>，粘贴到 <code>window.USER_COMPOSITIONS</code> 数组里；3. 提交并推送。作品会出现在旋律收藏的作品墙，并带有评分与评论区。</div>
+        </div>
+
+        <div class="panel" style="margin-top:20px">
+          <div class="panel-head"><h3>快捷键与小贴士</h3><span class="sub">SHORTCUTS</span></div>
+          <div class="grid g3">
+            <div><p style="font-size:12.5px;color:var(--muted)"><b style="color:var(--ivory)">录音</b><br>点「录音」后开始计时，弹下的每个音都会记录起点与长度；再次点击停止并按量化对齐。</p></div>
+            <div><p style="font-size:12.5px;color:var(--muted)"><b style="color:var(--ivory)">编辑</b><br>「撤销」删除最后一个音；「清空」清空整条卷帘。录坏了就重来，成本很低。</p></div>
+            <div><p style="font-size:12.5px;color:var(--muted)"><b style="color:var(--ivory)">保存</b><br>先保存到本地，再导出 JSON 备份。确定要公开时，才生成发布代码并修改仓库文件。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg>
+            </span>
+            <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+          </a>
+          <p>一座可以亲手弹响的音乐小馆。听见乐器，理解乐理，留下自己的旋律。</p>
+        </div>
+        <div class="footer-col"><h4>探索</h4><a href="instruments.html">乐器图鉴</a><a href="theory.html">乐理课堂</a><a href="melodies.html">旋律收藏</a></div>
+        <div class="footer-col"><h4>创作</h4><a href="studio.html">创作工坊</a><a href="melodies.html#works">作品墙</a><a href="studio.html#publish">发布说明</a></div>
+        <div class="footer-col"><h4>说明</h4><span class="footer-note">所有声音由 Web Audio 实时合成。</span><span class="footer-note">本地作品只存在你的浏览器。</span><span class="footer-note">发布需要修改仓库文件并推送。</span></div>
+      </div>
+      <div class="footer-bottom"><span>© <span data-year></span> 回声 Echo</span><span>Creation Studio · Web Audio</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/user-compositions.js" defer></script>
+  <script src="assets/js/studio.js" defer></script>
+</body>
+</html>

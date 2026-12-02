@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>旋律收藏 · 回声 Echo</title>
+  <meta name="description" content="16 首可播放的旋律：古典、民歌与原创练习曲。支持评分、评论、排序，也能把旋律送进创作工坊改成自己的版本。">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="回声首页">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg>
+        </span>
+        <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="instruments.html">乐器图鉴</a>
+        <a class="nav-link" href="theory.html">乐理课堂</a>
+        <a class="nav-link active" href="melodies.html">旋律收藏</a>
+        <a class="nav-link" href="studio.html">创作工坊</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-small" href="studio.html">开始创作 →</a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="bg-word" aria-hidden="true">LISTENING</span>
+        <span class="kicker">Listening Room · 16 首</span>
+        <h1>旋律收藏</h1>
+        <p>从公有领域的经典片段，到为这座小馆写下的原创练习曲。每一条旋律都由浏览器实时合成，可以循环听、打分、留言，也可以送进工坊改成你自己的版本。</p>
+        <div class="hero-actions">
+          <span class="pill">古典 · 民歌 · 原创</span>
+          <span class="pill">评分与评论全站共享</span>
+          <button class="btn btn-ghost btn-small" type="button" id="randomMelody">随机听一首</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filters" id="melodyFilters" role="tablist" aria-label="按类别筛选旋律"></div>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <span class="result-count" id="melodyCount"></span>
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <input type="search" id="melodySearch" placeholder="搜索曲名、调性或关键词…" aria-label="搜索旋律">
+            </label>
+            <label>
+              <span class="result-count" style="margin-right:6px">排序</span>
+              <select id="melodySort" aria-label="排序方式">
+                <option value="default">默认顺序</option>
+                <option value="rating">评分 高→低</option>
+                <option value="comments">评论 多→少</option>
+                <option value="bpm">速度 慢→快</option>
+                <option value="difficulty">难度 易→难</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="grid g3" id="melodyGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="text">
+            <span class="kicker">How to listen</span>
+            <h2 class="section-title">同一段旋律，<em>可以听三次</em></h2>
+            <p class="section-desc">第一次听它想去哪，第二次听它怎么转身，第三次听它落在哪个音上。听不清的地方，就去乐理课堂把它拆开。</p>
+          </div>
+          <a class="link-more" href="theory.html">带着问题去乐理课堂 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid g3">
+          <div class="card reveal">
+            <span class="kicker" style="margin-bottom:10px">01 · Melody</span>
+            <h3>先听骨架</h3>
+            <p>把旋律简化成每小节一个长音，你会发现它通常只在几个和弦音之间移动。骨架稳了，装饰音才有地方挂。</p>
+          </div>
+          <div class="card reveal d1">
+            <span class="kicker" style="margin-bottom:10px">02 · Harmony</span>
+            <h3>再听颜色</h3>
+            <p>同一个旋律音，配大三和弦是明亮，配小三和弦就变成犹豫。去和弦实验室换一个转位试试。</p>
+          </div>
+          <div class="card reveal d2">
+            <span class="kicker" style="margin-bottom:10px">03 · Timbre</span>
+            <h3>最后听呼吸</h3>
+            <p>钢琴的余音会衰减，弦乐可以一直托住，长笛需要换气。把同一首曲子换成另一种音色，情绪会自己改写。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="works" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="text">
+            <span class="kicker">Community Works</span>
+            <h2 class="section-title">作品墙：<em>把第一句留下来</em></h2>
+            <p class="section-desc">这里放已经发布的作品，以及只保存在你浏览器里的本地草稿。每件作品都能打分、留言；本地草稿不会上传，发布后才会被所有人看见。</p>
+          </div>
+          <div class="hero-actions" style="margin-top:0">
+            <button class="btn btn-ghost btn-small" type="button" id="refreshWorks">刷新作品</button>
+            <a class="btn btn-primary btn-small" href="studio.html">去工坊写一首</a>
+          </div>
+        </div>
+        <div class="grid g3" id="worksGrid"></div>
+
+        <div class="grid g3" style="margin-top:22px">
+          <div class="card">
+            <span class="card-tag">STEP 01</span>
+            <h3 style="margin-top:8px;font-size:18px">在工坊里弹</h3>
+            <p style="margin-top:8px">用鼠标、触屏或电脑键盘弹三组八度的钢琴，按下录音，把自己的句子录下来。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">STEP 02</span>
+            <h3 style="margin-top:8px;font-size:18px">保存或导出</h3>
+            <p style="margin-top:8px">保存到本地曲库，或导出 JSON / MIDI。JSON 方便再编辑，MIDI 可以直接拖进任何 DAW。</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">STEP 03</span>
+            <h3 style="margin-top:8px;font-size:18px">发布到作品墙</h3>
+            <p style="margin-top:8px">在工坊点「发布到作品墙」，把生成的片段粘贴进 <code>assets/user-compositions.js</code>，推送后所有人可见。</p>
+          </div>
+        </div>
+
+        <div class="community-note" style="margin-top:22px">
+          评分与评论使用共享 Appwrite 后端，按 <code>music:</code> 前缀与本站其他内容隔离。首次评分前，需要把本站域名加入 Appwrite 项目的 Web 平台；未注册时页面仍可播放，但评分区会提示「服务未连接」。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg>
+            </span>
+            <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+          </a>
+          <p>一座可以亲手弹响的音乐小馆。听见乐器，理解乐理，留下自己的旋律。</p>
+        </div>
+        <div class="footer-col"><h4>探索</h4><a href="instruments.html">乐器图鉴</a><a href="theory.html">乐理课堂</a><a href="melodies.html">旋律收藏</a></div>
+        <div class="footer-col"><h4>创作</h4><a href="studio.html">创作工坊</a><a href="melodies.html#works">作品墙</a><a href="studio.html#publish">发布说明</a></div>
+        <div class="footer-col"><h4>说明</h4><span class="footer-note">旋律为公有领域节选或本站原创练习曲。</span><span class="footer-note">声音由 Web Audio 实时合成，无音频文件。</span><span class="footer-note">评分与评论存储在共享后端。</span></div>
+      </div>
+      <div class="footer-bottom"><span>© <span data-year></span> 回声 Echo · 为每一次聆听留一盏灯</span><span>Listening Room · 16 melodies</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/community.js" defer></script>
+  <script src="assets/user-compositions.js" defer></script>
+  <script src="assets/js/melodies.js" defer></script>
+</body>
+</html>

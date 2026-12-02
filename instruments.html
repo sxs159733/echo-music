@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>乐器图鉴 · 回声 Echo</title>
+  <meta name="description" content="38 件乐器的来历、音域、代表作品与试听：键盘、弓弦、弹拨、木管、铜管、打击、民族与电子。">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="回声首页">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg></span>
+        <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link active" href="instruments.html">乐器图鉴</a>
+        <a class="nav-link" href="theory.html">乐理课堂</a>
+        <a class="nav-link" href="melodies.html">旋律收藏</a>
+        <a class="nav-link" href="studio.html">创作工坊</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-small" href="studio.html">开始创作 →</a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="bg-word" aria-hidden="true">INSTRUMENTS</span>
+        <span class="kicker">Instrument Atlas · 38 件</span>
+        <h1>乐器图鉴</h1>
+        <p>每一种音色，都是一段被固定下来的呼吸方式。这里收录了 38 件乐器的来历、音域、代表作品与聆听提示，点开卡片就能听见它说话。</p>
+        <div class="hero-actions">
+          <span class="pill">8 个乐器家族</span>
+          <span class="pill">全部可试听</span>
+          <span class="pill">点击卡片看详情</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="container">
+        <div class="toolbar">
+          <div class="filters" id="familyFilters" role="tablist" aria-label="按家族筛选"></div>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <span class="result-count" id="resultCount"></span>
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+              <input type="search" id="instrumentSearch" placeholder="搜索乐器、家族或音色…" aria-label="搜索乐器">
+            </label>
+          </div>
+        </div>
+        <div class="grid g4" id="instrumentGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="grid g3">
+          <div class="card reveal">
+            <span class="kicker" style="margin-bottom:10px">How to listen</span>
+            <h3>先听“起音”</h3>
+            <p>钢琴是槌击、吉他是拨弦、长笛是气流。每个乐器最独特的指纹，往往在声音发出的前 0.2 秒。</p>
+          </div>
+          <div class="card reveal d1">
+            <span class="kicker" style="margin-bottom:10px">How to listen</span>
+            <h3>再听“余音”</h3>
+            <p>弦乐的揉弦、管风琴的持续、马林巴的木质感，都在声音保持与消失的方式里。</p>
+          </div>
+          <div class="card reveal d2">
+            <span class="kicker" style="margin-bottom:10px">How to listen</span>
+            <h3>最后听“它和谁在一起”</h3>
+            <p>同一段旋律，交给不同的乐器，情绪会完全不同。试着在工坊里把《小星星》换成大提琴。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg></span>
+            <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+          </a>
+          <p>一座可以亲手弹响的音乐小馆。听见乐器，理解乐理，留下自己的旋律。</p>
+        </div>
+        <div class="footer-col"><h4>探索</h4><a href="instruments.html">乐器图鉴</a><a href="theory.html">乐理课堂</a><a href="melodies.html">旋律收藏</a></div>
+        <div class="footer-col"><h4>创作</h4><a href="studio.html">创作工坊</a><a href="melodies.html#works">作品墙</a><a href="studio.html#publish">发布说明</a></div>
+        <div class="footer-col"><h4>说明</h4><span class="footer-note">试听音频由 Web Audio 实时合成。</span><span class="footer-note">音域与年代为常见通行说法，不同形制略有差异。</span></div>
+      </div>
+      <div class="footer-bottom"><span>© <span data-year></span> 回声 Echo</span><span>Instrument Atlas · 38 entries</span></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/community.js" defer></script>
+  <script src="assets/js/instruments.js" defer></script>
+</body>
+</html>

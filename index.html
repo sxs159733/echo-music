@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>回声 Echo · 可以亲手弹响的音乐小馆</title>
+  <meta name="description" content="乐器图鉴、乐理课堂、好听的旋律与可点击钢琴的创作工坊。38 件乐器、16 首旋律、7 个互动实验室，所有声音由浏览器实时合成。">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="回声首页">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg>
+        </span>
+        <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link active" href="index.html">首页</a>
+        <a class="nav-link" href="instruments.html">乐器图鉴</a>
+        <a class="nav-link" href="theory.html">乐理课堂</a>
+        <a class="nav-link" href="melodies.html">旋律收藏</a>
+        <a class="nav-link" href="studio.html">创作工坊</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-small" href="studio.html">开始创作 →</a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="dot"></span>Music Atelier · 音乐小馆</span>
+          <h1 class="display">
+            <span class="line">让每个音，</span>
+            <span class="line">都有<span class="gold">回声</span>。</span>
+          </h1>
+          <p class="lead">从一件乐器的来历，到一条乐理线索，再到你亲手写下的旋律。这里不是资料库，而是一间可以随时坐下来弹两下的音乐客厅。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="studio.html">
+              打开创作工坊
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost" href="melodies.html">先听几首旋律</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>38</b><span>件乐器档案</span></div>
+            <div class="stat"><b>16</b><span>首可播放旋律</span></div>
+            <div class="stat"><b>7</b><span>个互动实验室</span></div>
+          </div>
+        </div>
+        <div class="hero-art">
+          <span class="float-note n1" aria-hidden="true">♪</span>
+          <span class="float-note n2" aria-hidden="true">♫</span>
+          <span class="float-note n3" aria-hidden="true">𝄞</span>
+          <div class="hero-frame">
+            <img src="assets/img/hero-piano.jpg" alt="暗色音乐厅中的三角钢琴与金色舞台光" width="1600" height="914">
+            <span class="hero-badge">38 件乐器 · 16 首旋律</span>
+            <div class="now-card">
+              <div class="now-cover" aria-hidden="true"></div>
+              <div class="now-meta">
+                <small>Now listening</small>
+                <b>卡农 · Canon in D</b>
+              </div>
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="instrument-strip" aria-hidden="true">
+      <div class="strip-track">
+        <span>钢琴</span><span>小提琴</span><span>大提琴</span><span>古典吉他</span><span>长笛</span><span>单簧管</span><span>萨克斯</span><span>小号</span><span>圆号</span><span>竖琴</span><span>琵琶</span><span>古筝</span><span>二胡</span><span>竹笛</span><span>唢呐</span><span>马头琴</span><span>马林巴</span><span>合成器</span><span>特雷门琴</span><span>管风琴</span>
+        <span>钢琴</span><span>小提琴</span><span>大提琴</span><span>古典吉他</span><span>长笛</span><span>单簧管</span><span>萨克斯</span><span>小号</span><span>圆号</span><span>竖琴</span><span>琵琶</span><span>古筝</span><span>二胡</span><span>竹笛</span><span>唢呐</span><span>马头琴</span><span>马林巴</span><span>合成器</span><span>特雷门琴</span><span>管风琴</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="text">
+            <span class="kicker">Instrument Atlas</span>
+            <h2 class="section-title">从一件乐器，<em>认识一种声音</em></h2>
+            <p class="section-desc">不是冷冰冰的百科条目。每件乐器都有来历、音域、代表作品和一段可以立刻试听的短句，你可以先听见，再决定要不要喜欢。</p>
+          </div>
+          <a class="link-more" href="instruments.html">查看全部 38 件 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid g3" id="featuredInstruments"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="text">
+            <span class="kicker">Listening Room</span>
+            <h2 class="section-title">几首<em>值得反复听</em>的旋律</h2>
+            <p class="section-desc">公有领域的经典节选，加上为本站写的原创小曲。点开播放键，浏览器会实时合成声音；每首都可以打分和留言。</p>
+          </div>
+          <a class="link-more" href="melodies.html">进入旋律收藏 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid g3" id="featuredMelodies"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="text">
+            <span class="kicker">Theory Lab</span>
+            <h2 class="section-title">乐理不是数学题，<em>是可以玩的东西</em></h2>
+            <p class="section-desc">音程、音阶、和弦、五度圈、节奏型——每一个概念都配了一台可以按、可以听、可以改参数的小机器。先玩，再看解释。</p>
+          </div>
+          <a class="link-more" href="theory.html">进入乐理课堂 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid g3">
+          <a class="card theory-tile reveal" href="theory.html#intervals">
+            <div><span class="num">LAB 03</span><h3>音程实验室</h3><p>从半音到八度，听清两个音之间到底隔了多远。</p></div>
+            <div class="tile-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </a>
+          <a class="card theory-tile reveal d1" href="theory.html#chords">
+            <div><span class="num">LAB 04</span><h3>和弦与和声进行</h3><p>四个和弦为什么能写一百首歌？把答案弹出来。</p></div>
+            <div class="tile-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </a>
+          <a class="card theory-tile reveal d2" href="theory.html#rhythm">
+            <div><span class="num">LAB 06</span><h3>节奏实验室</h3><p>底鼓、军鼓、踩镲，十六格网格里搭一条律动。</p></div>
+            <div class="tile-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="studio-cta reveal">
+          <div class="inner">
+            <div>
+              <span class="kicker">Creation Studio</span>
+              <h2>把心里那一句，<br>弹成真的。</h2>
+              <p>三组八度的可点击钢琴、二十二种音色、录音与量化、钢琴卷帘、MIDI / JSON 导出。你不需要先学会记谱，先按下去，剩下的交给我们。</p>
+              <ul class="feature-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>鼠标点按、触屏、电脑键盘都能弹，支持多指和弦</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>录下你的演奏，自动量化，导出 MIDI 放进任何 DAW</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>作品保存在本地曲库，也能一键发布到本站作品墙</li>
+              </ul>
+              <div class="hero-actions" style="margin-top:30px">
+                <a class="btn btn-primary" href="studio.html">现在弹一个音 <span aria-hidden="true">→</span></a>
+                <a class="btn btn-ghost" href="melodies.html#works">看看别人的作品</a>
+              </div>
+            </div>
+            <div>
+              <div class="mini-piano" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="text">
+            <span class="kicker">A Short History</span>
+            <h2 class="section-title">六百年音乐，<em>一条时间线</em></h2>
+            <p class="section-desc">从教堂圣咏到卧室录音，音乐一直在回答同一个问题：人该怎么把听见的东西，留给后来的人。</p>
+          </div>
+          <a class="link-more" href="theory.html#history">完整音乐史 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="era">巴洛克</div>
+            <div class="years">1600 – 1750</div>
+            <p>数字低音、赋格与协奏曲成熟，音乐开始强调对比与装饰。</p>
+            <div class="works">巴赫 · 维瓦尔第 · 亨德尔</div>
+          </div>
+          <div class="timeline-item reveal d1">
+            <div class="era">古典主义</div>
+            <div class="years">1750 – 1820</div>
+            <p>奏鸣曲式与交响曲定型，追求清晰、均衡与戏剧性。</p>
+            <div class="works">海顿 · 莫扎特 · 贝多芬</div>
+          </div>
+          <div class="timeline-item reveal d2">
+            <div class="era">浪漫主义</div>
+            <div class="years">1820 – 1900</div>
+            <p>个人情感与民族色彩成为中心，钢琴小品与大型交响曲同时繁荣。</p>
+            <div class="works">肖邦 · 柴可夫斯基 · 勃拉姆斯</div>
+          </div>
+          <div class="timeline-item reveal d3">
+            <div class="era">当代</div>
+            <div class="years">1950 – 至今</div>
+            <p>爵士、摇滚、电子与影视配乐并行，任何人都可以在卧室里完成一张专辑。</p>
+            <div class="works">爵士 · 摇滚 · 电影音乐 · 电子</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" style="padding-bottom:0">
+      <div class="container">
+        <div class="card reveal" style="display:flex;gap:26px;align-items:center;flex-wrap:wrap;padding:30px">
+          <span class="icon-badge" style="flex:0 0 auto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="M18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/></svg>
+          </span>
+          <div style="flex:1;min-width:240px">
+            <span class="kicker" style="margin-bottom:8px">今日练习</span>
+            <p id="dailyTip" style="color:var(--ivory);font-size:15px;line-height:1.8">正在挑一条今天的练习建议…</p>
+          </div>
+          <a class="btn btn-ghost btn-small" href="theory.html#tips">更多练琴贴士</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="quote-block reveal">
+          <blockquote id="dailyQuote">音乐是流动的建筑，建筑是凝固的音乐。</blockquote>
+          <cite id="dailyQuoteWho">歌德（传）</cite>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg>
+            </span>
+            <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+          </a>
+          <p>一座可以亲手弹响的音乐小馆。听见乐器，理解乐理，留下自己的旋律。</p>
+        </div>
+        <div class="footer-col">
+          <h4>探索</h4>
+          <a href="instruments.html">乐器图鉴</a>
+          <a href="theory.html">乐理课堂</a>
+          <a href="melodies.html">旋律收藏</a>
+        </div>
+        <div class="footer-col">
+          <h4>创作</h4>
+          <a href="studio.html">创作工坊</a>
+          <a href="melodies.html#works">作品墙</a>
+          <a href="studio.html#publish">发布说明</a>
+        </div>
+        <div class="footer-col">
+          <h4>说明</h4>
+          <span class="footer-note">所有声音由 Web Audio 实时合成，无音频文件。</span>
+          <span class="footer-note">旋律为公有领域节选或本站原创练习曲。</span>
+          <span class="footer-note">评分与评论存储在共享后端，全站可见。</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> 回声 Echo · 为每一次聆听留一盏灯</span>
+        <span>Web Audio · 实时合成 · 无需下载</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/community.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</body>
+</html>
