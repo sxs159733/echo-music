@@ -67,3 +67,43 @@
   .style-name { font-size: 22px; }
   .style-foot { gap: 10px; }
 }
+
+/* ---------- 首页：经典点唱机入口 ---------- */
+.jukebox-promo {
+  display: grid; grid-template-columns: 1.08fr .92fr; gap: 36px; align-items: center;
+  padding: 38px; border-radius: 26px; overflow: hidden; position: relative;
+  border: 1px solid rgba(217,178,111,.22);
+  background:
+    radial-gradient(620px 280px at 10% 108%, rgba(217,178,111,.13), transparent 70%),
+    radial-gradient(460px 220px at 94% -8%, rgba(134,182,182,.09), transparent 70%),
+    linear-gradient(160deg, #151a2c, #0b0e18);
+}
+.jukebox-promo h2 {
+  font-family: var(--serif); font-weight: 600; line-height: 1.22;
+  font-size: clamp(28px, 3.2vw, 40px); margin-top: 4px;
+}
+.jukebox-promo h2 em { font-style: normal; color: var(--gold-2); }
+.jukebox-promo p { color: var(--muted); margin-top: 14px; font-size: 14px; max-width: 520px; }
+.jukebox-promo .hero-actions { margin-top: 24px; align-items: center; }
+.jp-hint { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--muted-2); }
+.jp-combos { display: grid; gap: 8px; }
+.jp-combo {
+  display: flex; align-items: center; gap: 12px; padding: 12px 15px;
+  border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.025);
+  transition: border-color .2s, transform .2s, background .2s;
+}
+.jp-combo span {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .16em;
+  color: var(--gold); width: 62px; flex: 0 0 auto;
+}
+.jp-combo b { font-family: var(--serif); font-size: 14px; font-weight: 600; }
+.jp-combo small { margin-left: auto; font-family: var(--mono); font-size: 9px; color: var(--muted-2); }
+.jp-combo:hover { border-color: rgba(217,178,111,.45); background: rgba(217,178,111,.05); transform: translateX(3px); }
+@media (max-width: 900px) {
+  .jukebox-promo { grid-template-columns: 1fr; padding: 28px 24px; gap: 24px; }
+}
+@media (max-width: 640px) {
+  .jukebox-promo { padding: 24px 18px; border-radius: 20px; }
+  .jp-combo { padding: 11px 12px; }
+  .jp-combo small { display: none; }
+}

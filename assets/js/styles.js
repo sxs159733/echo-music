@@ -371,6 +371,20 @@
   const state = { family: "all", query: "" };
   let playerState = null;
 
+  /* 每种风格在「经典旋律点唱机」里默认搭配的公有领域旋律 */
+  const CLASSIC = {
+    pop: "ode", rock: "ode", punk: "ode", metal: "twinkle",
+    blues: "greensleeves", jazz: "greensleeves", funk: "twinkle",
+    hiphop: "twinkle", electronic: "elise", disco: "auld",
+    reggae: "amazing", country: "scarborough", folk: "scarborough",
+    soul: "amazing", latin: "turkish", guofeng: "jasmine"
+  };
+  const CLASSIC_TITLE = {
+    ode: "欢乐颂", twinkle: "小星星", elise: "致爱丽丝", turkish: "土耳其进行曲",
+    greensleeves: "绿袖子", jasmine: "茉莉花", auld: "友谊地久天长",
+    scarborough: "斯卡布罗集市", amazing: "奇异恩典"
+  };
+
   const grid = document.getElementById("styleGrid");
   const filtersEl = document.getElementById("styleFilters");
   const countEl = document.getElementById("styleCount");
@@ -539,6 +553,7 @@
       '<div class="style-rhythm" aria-hidden="true">' + rhythmDots(style) + "</div>" +
       '<div class="hero-actions" style="margin-top:16px">' +
       '<a class="btn btn-primary btn-small" href="studio.html?instrument=' + encodeURIComponent(style.demo.sound) + "&amp;name=" + encodeURIComponent(style.demo.soundName) + '">在工坊里用这个音色</a>' +
+      '<a class="btn btn-ghost btn-small" href="classics.html?style=' + encodeURIComponent(style.id) + "&amp;melody=" + encodeURIComponent(CLASSIC[style.id]) + '">用这个风格听《' + E.esc(CLASSIC_TITLE[CLASSIC[style.id]]) + "》</a>" +
       '<a class="btn btn-ghost btn-small" href="melodies.html">听更多旋律</a>' +
       "</div></div>" +
       '<div class="tip-box"><b>听法：</b>' + E.esc(style.listen) + "</div>" +

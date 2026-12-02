@@ -1,0 +1,237 @@
+/* 经典旋律点唱机页面样式 */
+
+.jukebox {
+  display: grid;
+  grid-template-columns: 384px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* ---------- 左侧旋律列表 ---------- */
+.jb-side {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(255,255,255,.038), rgba(255,255,255,.01));
+}
+.jb-side-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+}
+.jb-side-head h2 { font-family: var(--serif); font-size: 21px; font-weight: 600; }
+.jb-side-head span { font-family: var(--mono); font-size: 10px; color: var(--muted-2); letter-spacing: .06em; }
+
+.jb-search { position: relative; margin-top: 14px; }
+.jb-search input {
+  width: 100%; padding: 10px 13px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255,255,255,.025);
+  color: var(--ivory); font-size: 12.5px; outline: none;
+  transition: border-color .2s, background .2s;
+}
+.jb-search input::placeholder { color: var(--muted-2); }
+.jb-search input:focus { border-color: rgba(217,178,111,.5); background: rgba(255,255,255,.04); }
+
+.jb-melodies {
+  display: grid; gap: 4px; margin-top: 12px;
+  max-height: 524px; overflow: auto; padding-right: 4px;
+  scrollbar-width: thin;
+}
+.jb-melody {
+  display: flex; align-items: center; gap: 11px; width: 100%;
+  padding: 10px 11px; border-radius: 12px; border: 1px solid transparent;
+  background: transparent; color: var(--ivory); text-align: left;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.jb-melody:hover { background: rgba(255,255,255,.035); border-color: var(--line); }
+.jb-melody.is-active {
+  background: rgba(217,178,111,.09);
+  border-color: rgba(217,178,111,.32);
+}
+.jb-melody .m-idx {
+  font-family: var(--mono); font-size: 9.5px; color: var(--muted-2); width: 18px; flex: 0 0 auto;
+}
+.jb-melody .m-main { flex: 1; min-width: 0; }
+.jb-melody .m-main b {
+  display: block; font-family: var(--serif); font-size: 14.5px; font-weight: 600;
+  line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.jb-melody .m-main span {
+  display: block; font-size: 10px; color: var(--muted-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.jb-melody .m-cat {
+  flex: 0 0 auto; font-size: 9px; color: var(--muted-2);
+  border: 1px solid var(--line); border-radius: 999px; padding: 2px 7px;
+}
+.jb-melody .jb-eq {
+  display: inline-flex; align-items: flex-end; gap: 2px;
+  width: 12px; height: 14px; flex: 0 0 auto; opacity: 0; transition: opacity .2s;
+}
+.jb-melody .jb-eq i {
+  display: block; width: 2px; border-radius: 2px; background: var(--gold);
+  animation: jb-eq .9s ease-in-out infinite;
+}
+.jb-melody .jb-eq i:nth-child(1) { height: 40%; animation-delay: -.3s; }
+.jb-melody .jb-eq i:nth-child(2) { height: 100%; animation-delay: -.7s; }
+.jb-melody .jb-eq i:nth-child(3) { height: 62%; animation-delay: -.5s; }
+.jb-melodies.playing .jb-melody.is-active .jb-eq { opacity: 1; }
+@keyframes jb-eq { 0%, 100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
+
+.jb-note {
+  margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+  font-size: 10px; line-height: 1.7; color: var(--muted-2);
+}
+
+/* ---------- 右侧风格选择 ---------- */
+.jb-main { display: grid; gap: 18px; }
+.jb-style-panel {
+  padding: 22px; border: 1px solid var(--line); border-radius: 22px;
+  background: linear-gradient(165deg, rgba(255,255,255,.032), rgba(255,255,255,.008));
+}
+.jb-style-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin-bottom: 16px;
+}
+.jb-style-head h2 { font-family: var(--serif); font-size: 21px; font-weight: 600; }
+.jb-style-head span { font-family: var(--mono); font-size: 10px; color: var(--muted-2); letter-spacing: .06em; }
+
+.jb-styles {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+}
+.jb-style-chip {
+  --fam: var(--gold);
+  position: relative; text-align: left; padding: 11px 12px 10px 15px;
+  border-radius: 12px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.02); color: var(--ivory);
+  transition: border-color .2s, background .2s, transform .2s;
+}
+.jb-style-chip::before {
+  content: ""; position: absolute; left: 6px; top: 12px; bottom: 12px;
+  width: 2px; border-radius: 2px; background: var(--fam); opacity: .55;
+}
+.jb-style-chip[data-family="poprock"] { --fam: #e0a95e; }
+.jb-style-chip[data-family="roots"] { --fam: #8fc0bf; }
+.jb-style-chip[data-family="urban"] { --fam: #a99be0; }
+.jb-style-chip[data-family="folk"] { --fam: #a9c48c; }
+.jb-style-chip[data-family="world"] { --fam: #d99a9a; }
+.jb-style-chip b {
+  display: block; font-family: var(--serif); font-size: 15px; font-weight: 600; line-height: 1.3;
+}
+.jb-style-chip span {
+  display: block; margin-top: 2px; font-family: var(--mono); font-size: 8.5px;
+  letter-spacing: .08em; color: var(--muted-2);
+}
+.jb-style-chip:hover { border-color: rgba(217,178,111,.36); transform: translateY(-1px); }
+.jb-style-chip.is-active {
+  background: color-mix(in srgb, var(--fam) 13%, transparent);
+  border-color: color-mix(in srgb, var(--fam) 55%, transparent);
+}
+.jb-style-chip.is-active::before { opacity: 1; box-shadow: 0 0 10px color-mix(in srgb, var(--fam) 60%, transparent); }
+
+/* ---------- 播放面板 ---------- */
+.jb-player {
+  position: relative; overflow: hidden; margin-top: 0; padding: 26px;
+  border-radius: 24px; border: 1px solid rgba(217,178,111,.22);
+  background:
+    radial-gradient(620px 280px at 8% 110%, rgba(217,178,111,.12), transparent 70%),
+    radial-gradient(460px 220px at 96% -10%, rgba(134,182,182,.08), transparent 70%),
+    linear-gradient(160deg, #151a2c, #0b0e18);
+}
+.jb-now { display: flex; align-items: center; gap: 18px; }
+.jb-disc {
+  position: relative; width: 74px; height: 74px; flex: 0 0 auto; border-radius: 50%;
+  border: 1px solid rgba(233,220,190,.18);
+  background:
+    radial-gradient(circle at 50% 50%, #10131f 0 30%, transparent 31%),
+    repeating-radial-gradient(circle at 50% 50%, #151826 0 2px, #0a0c14 2px 4px);
+  display: grid; place-items: center;
+  box-shadow: 0 14px 30px rgba(0,0,0,.4);
+}
+.jb-disc span {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--gold-2), var(--gold) 58%, #8a6428);
+  box-shadow: 0 0 18px rgba(217,178,111,.4);
+}
+.jb-disc.playing { animation: jb-spin 3.6s linear infinite; }
+@keyframes jb-spin { to { transform: rotate(360deg); } }
+
+.jb-now-copy { flex: 1; min-width: 0; }
+.jb-kicker {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .2em; color: var(--gold);
+  text-transform: uppercase;
+}
+.jb-now h2 {
+  margin-top: 5px; font-family: var(--serif); font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 600; line-height: 1.25; padding: 0;
+}
+.jb-meta {
+  margin-top: 6px; font-family: var(--mono); font-size: 10px;
+  letter-spacing: .03em; color: var(--muted-2);
+}
+.jb-now .play-round { width: 58px; height: 58px; }
+.jb-now .play-round svg { width: 22px; height: 22px; }
+
+.jb-arrange {
+  margin-top: 18px; padding: 13px 15px; border-radius: 12px;
+  border-left: 2px solid var(--gold); background: rgba(217,178,111,.05);
+  font-size: 12.5px; line-height: 1.8; color: var(--muted);
+}
+.jb-progress { height: 5px; margin-top: 20px; border-radius: 5px; background: rgba(255,255,255,.07); overflow: hidden; }
+.jb-progress i { display: block; height: 100%; width: 0; border-radius: 5px; background: linear-gradient(90deg, var(--gold), var(--gold-2)); transition: width .08s linear; }
+.jb-time {
+  display: flex; justify-content: space-between; margin-top: 7px;
+  font-family: var(--mono); font-size: 9.5px; color: var(--muted-2);
+}
+.jb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.jb-notes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 18px; }
+.jb-notes .pill { font-family: var(--mono); font-size: 10px; }
+
+.jb-quick {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line);
+}
+.jb-quick .label {
+  font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--muted-2); margin-right: 2px;
+}
+.jb-quick button {
+  padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.025); color: var(--muted); font-size: 11px;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.jb-quick button:hover { border-color: rgba(217,178,111,.45); color: var(--gold-2); background: rgba(217,178,111,.07); }
+
+/* ---------- 说明卡 ---------- */
+.jb-guide { padding: 26px; display: flex; flex-direction: column; }
+.jb-guide .num { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; color: var(--gold); }
+.jb-guide h3 { margin-top: 12px; font-size: 19px; font-family: var(--serif); font-weight: 600; }
+.jb-guide p { margin-top: 10px; font-size: 13px; line-height: 1.8; color: var(--muted); }
+.jb-steps { display: flex; gap: 5px; margin-top: auto; padding-top: 22px; }
+.jb-steps i { height: 5px; flex: 1; border-radius: 3px; background: rgba(255,255,255,.07); }
+.jb-steps i:nth-child(1) { background: rgba(217,178,111,.55); }
+.jb-steps i:nth-child(2) { background: rgba(217,178,111,.32); }
+.jb-steps i:nth-child(3) { background: rgba(217,178,111,.16); }
+.jb-disclaimer {
+  margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line);
+  font-size: 11.5px; line-height: 1.9; color: var(--muted-2);
+}
+
+@media (max-width: 1080px) {
+  .jukebox { grid-template-columns: 1fr; }
+  .jb-side { position: static; }
+  .jb-melodies { max-height: 300px; }
+}
+@media (max-width: 900px) {
+  .jb-styles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .jb-side, .jb-style-panel, .jb-player { padding: 18px; border-radius: 18px; }
+  .jb-now { gap: 14px; }
+  .jb-disc { width: 56px; height: 56px; }
+  .jb-disc span { width: 17px; height: 17px; }
+  .jb-now h2 { font-size: 22px; }
+  .jb-now .play-round { width: 48px; height: 48px; }
+  .jb-styles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jb-time { font-size: 9px; }
+}

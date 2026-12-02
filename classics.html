@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>经典旋律点唱机 · 回声 Echo</title>
+  <meta name="description" content="13 首公有领域经典旋律 × 16 种音乐风格：把《欢乐颂》交给朋克、把《茉莉花》交给爵士，用 208 种混搭听出每种风格的骨架。全部由 Web Audio 实时合成。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/classics-page.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="回声首页">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg>
+        </span>
+        <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="instruments.html">乐器图鉴</a>
+        <a class="nav-link" href="theory.html">乐理课堂</a>
+        <a class="nav-link" href="styles.html">风格馆</a>
+        <a class="nav-link active" href="classics.html">经典点唱</a>
+        <a class="nav-link" href="melodies.html">旋律收藏</a>
+        <a class="nav-link" href="studio.html">创作工坊</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-small" href="studio.html">开始创作 →</a>
+        <button class="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="bg-word" aria-hidden="true">JUKEBOX</span>
+        <span class="kicker">Jukebox · 13 首经典 × 16 种风格</span>
+        <h1>经典旋律点唱机</h1>
+        <p>同一段熟悉的旋律，换一副骨架会变成什么样？选一首公版经典——欢乐颂、卡农、绿袖子、茉莉花——再选一种风格，速度、音色与鼓组会立刻把它重新讲一遍。爵士与蓝调还会把八分音符拉成 swing。</p>
+        <div class="hero-actions">
+          <span class="pill">13 首公有领域旋律</span>
+          <span class="pill">16 种风格编配</span>
+          <span class="pill">208 种组合</span>
+          <button class="btn btn-ghost btn-small" type="button" id="randomCombo">随机搭配一组</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="container">
+        <div class="jukebox">
+          <aside class="jb-side" aria-label="选择旋律">
+            <div class="jb-side-head">
+              <h2>选一段旋律</h2>
+              <span id="melodyCount"></span>
+            </div>
+            <label class="jb-search">
+              <input type="search" id="melodySearch" placeholder="搜索曲名、作者或类型…" aria-label="搜索经典旋律">
+            </label>
+            <div class="jb-melodies" id="melodyList" role="listbox" aria-label="经典旋律列表"></div>
+            <p class="jb-note">13 首均为公有领域作品或传统民谣。这里只播放旋律与实时合成的编曲，不包含任何录音。</p>
+          </aside>
+
+          <div class="jb-main">
+            <div class="jb-style-panel">
+              <div class="jb-style-head">
+                <h2>再选一种风格</h2>
+                <span id="styleCount"></span>
+              </div>
+              <div class="jb-styles" id="styleList" role="listbox" aria-label="音乐风格列表"></div>
+            </div>
+
+            <div class="player-panel jb-player" id="jbPlayer">
+              <div class="jb-now">
+                <div class="jb-disc" id="jbDisc" aria-hidden="true"><span></span></div>
+                <div class="jb-now-copy">
+                  <span class="jb-kicker" id="jbStyleLabel">PUNK · 朋克</span>
+                  <h2 id="jbTitle">朋克 × 《欢乐颂》</h2>
+                  <div class="jb-meta" id="jbMeta">172 BPM · 4/4 · 失真电吉他 · 朋克鼓组</div>
+                </div>
+                <button class="play-round" id="jbPlay" type="button" aria-label="播放这组搭配"></button>
+              </div>
+
+              <p class="jb-arrange" id="jbBlurb">172 BPM、三和弦与八分音符一路推进；原本端庄的旋律被唱成喊出来的口号。</p>
+
+              <div class="progress jb-progress"><i id="jbProgress"></i></div>
+              <div class="jb-time"><span id="jbElapsed">0:00</span><span id="jbTotal">0:00</span></div>
+
+              <div class="jb-actions">
+                <button class="btn btn-ghost btn-small" type="button" id="jbShuffle">换一种风格</button>
+                <a class="btn btn-ghost btn-small" id="jbStudio" href="studio.html">到工坊里用这个音色</a>
+                <a class="btn btn-ghost btn-small" href="styles.html">回风格馆看骨架</a>
+              </div>
+
+              <div class="melody-meta jb-notes" id="jbNotes"></div>
+
+              <div class="jb-quick">
+                <span class="label">编辑推荐</span>
+                <button type="button" data-combo="punk:ode">朋克 × 欢乐颂</button>
+                <button type="button" data-combo="jazz:greensleeves">爵士 × 绿袖子</button>
+                <button type="button" data-combo="guofeng:jasmine">国风 × 茉莉花</button>
+                <button type="button" data-combo="electronic:elise">电子 × 致爱丽丝</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="text">
+            <span class="kicker">How It Works</span>
+            <h2 class="section-title">旋律不动，<em>只换骨架</em></h2>
+            <p class="section-desc">风格不是滤镜，而是一组具体的选择：速度、音色、鼓组，以及音符落在拍子上的方式。点唱机只改这些变量，旋律本身一个音都不改。</p>
+          </div>
+          <a class="link-more" href="theory.html#rhythm">去节奏实验室 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid g3">
+          <article class="card jb-guide reveal">
+            <span class="num">01 / TEMPO</span>
+            <h3>先决定走多快</h3>
+            <p>同一段《欢乐颂》，民谣是 92 BPM 的散步，朋克是 172 BPM 的冲刺。速度先改变了句子的呼吸，也改变了你身体想不想跟着动。</p>
+            <div class="jb-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+          </article>
+          <article class="card jb-guide reveal d1">
+            <span class="num">02 / TIMBRE</span>
+            <h3>再换一件乐器</h3>
+            <p>古筝、失真电吉他、电钢琴、马林巴——音色一换，同一串音高就有了完全不同的时代与场景。国风与金属的差别，往往从第一个音就开始了。</p>
+            <div class="jb-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+          </article>
+          <article class="card jb-guide reveal d2">
+            <span class="num">03 / GROOVE</span>
+            <h3>最后放进鼓里</h3>
+            <p>军鼓落在 2、4 拍是流行；底鼓每拍都踩是迪斯科；重音挪到反拍是雷鬼；第 3 拍才落是 one-drop。鼓组决定旋律站在什么地面上。</p>
+            <div class="jb-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+          </article>
+        </div>
+        <p class="jb-disclaimer">说明：本页旋律均取自公有领域的古典作品与传统民谣，编配为本站用 Web Audio 实时合成的演示，不包含任何商业录音；只截取前 9 小节作为试听节选。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.4"/><circle cx="16.5" cy="15" r="2.4"/></svg>
+            </span>
+            <span class="brand-text"><b>回声</b><span>ECHO ATELIER</span></span>
+          </a>
+          <p>一座可以亲手弹响的音乐小馆。听见乐器，理解乐理，留下自己的旋律。</p>
+        </div>
+        <div class="footer-col"><h4>探索</h4><a href="instruments.html">乐器图鉴</a><a href="theory.html">乐理课堂</a><a href="styles.html">音乐风格馆</a><a href="classics.html">经典点唱机</a><a href="melodies.html">旋律收藏</a></div>
+        <div class="footer-col"><h4>创作</h4><a href="studio.html">创作工坊</a><a href="melodies.html#works">作品墙</a><a href="studio.html#publish">发布说明</a></div>
+        <div class="footer-col"><h4>说明</h4><span class="footer-note">经典旋律均为公有领域作品或传统民谣。</span><span class="footer-note">编配与鼓组由 Web Audio 实时合成。</span><span class="footer-note">每段取前 9 小节作为试听节选。</span></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> 回声 Echo · 为每一次聆听留一盏灯</span>
+        <span>Web Audio · 实时合成 · 无需下载</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/classics.js" defer></script>
+</body>
+</html>
